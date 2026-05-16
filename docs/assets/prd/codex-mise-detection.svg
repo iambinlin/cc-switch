@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <filter id="rough">
+      <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="8" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8"/>
+    </filter>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M2,2 L10,6 L2,10" fill="none" stroke="#2f3437" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      .paper { fill: #fffaf0; }
+      .ink { stroke: #2f3437; stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round; filter: url(#rough); }
+      .thin { stroke-width: 2; }
+      .card { fill: #fffdf7; stroke: #2f3437; stroke-width: 3; filter: url(#rough); }
+      .accent { fill: #e8f3ff; stroke: #2f3437; stroke-width: 3; filter: url(#rough); }
+      .fix { fill: #e9f8ef; stroke: #2f3437; stroke-width: 3; filter: url(#rough); }
+      .warn { fill: #fff1cc; stroke: #2f3437; stroke-width: 3; filter: url(#rough); }
+      .title { font: 700 36px "Comic Sans MS", "Marker Felt", sans-serif; fill: #1f2326; }
+      .h2 { font: 700 26px "Comic Sans MS", "Marker Felt", sans-serif; fill: #1f2326; }
+      .text { font: 20px "Comic Sans MS", "Marker Felt", sans-serif; fill: #2f3437; }
+      .small { font: 17px "Comic Sans MS", "Marker Felt", sans-serif; fill: #4d5358; }
+      .mono { font: 18px "SFMono-Regular", "Menlo", monospace; fill: #2f3437; }
+    </style>
+  </defs>
+
+  <rect class="paper" x="0" y="0" width="1280" height="720"/>
+  <path class="ink thin" d="M42 54 C210 39, 403 50, 581 42 C781 32, 1003 46, 1228 36"/>
+  <text x="70" y="96" class="title">PRD: Fix false Codex CLI detection in CC Switch</text>
+  <text x="72" y="132" class="small">Scenario: macOS GUI launch with Codex provided by a mise-managed Node install</text>
+
+  <rect x="64" y="180" width="300" height="340" rx="18" class="card"/>
+  <text x="92" y="226" class="h2">User Symptom</text>
+  <path class="ink thin" d="M94 244 C155 237, 227 244, 302 239"/>
+  <text x="94" y="292" class="text">Settings / About</text>
+  <text x="94" y="326" class="text">Local Environment Check</text>
+  <text x="94" y="360" class="text">Codex shows:</text>
+  <rect x="94" y="384" width="224" height="52" rx="12" class="warn"/>
+  <text x="113" y="418" class="mono">not installed</text>
+  <text x="94" y="468" class="small">But the terminal works:</text>
+  <text x="94" y="500" class="mono">codex --version</text>
+
+  <path class="ink" marker-end="url(#arrow)" d="M382 350 C436 318, 470 318, 520 350"/>
+
+  <rect x="520" y="180" width="300" height="340" rx="18" class="accent"/>
+  <text x="548" y="226" class="h2">Root Cause</text>
+  <path class="ink thin" d="M550 244 C632 236, 695 246, 771 239"/>
+  <text x="550" y="292" class="text">GUI PATH is incomplete</text>
+  <text x="550" y="326" class="text">Fallback scan is used</text>
+  <text x="550" y="370" class="small">Already covered:</text>
+  <text x="550" y="402" class="mono">.local/bin</text>
+  <text x="550" y="432" class="mono">.nvm / fnm / volta</text>
+  <text x="550" y="474" class="small">Missing:</text>
+  <text x="550" y="506" class="mono">.local/share/mise</text>
+
+  <path class="ink" marker-end="url(#arrow)" d="M838 350 C900 318, 944 318, 990 350"/>
+
+  <rect x="990" y="180" width="230" height="340" rx="18" class="fix"/>
+  <text x="1018" y="226" class="h2">Fix</text>
+  <path class="ink thin" d="M1020 244 C1075 238, 1133 246, 1190 239"/>
+  <text x="1018" y="292" class="text">Add mise scan paths</text>
+  <text x="1018" y="336" class="mono">mise/shims</text>
+  <text x="1018" y="368" class="mono">installs/node/*/bin</text>
+  <text x="1018" y="426" class="text">Reuse dedupe logic</text>
+  <text x="1018" y="466" class="text">Add unit test</text>
+
+  <rect x="76" y="572" width="1128" height="82" rx="16" class="card"/>
+  <text x="104" y="620" class="h2">Acceptance</text>
+  <text x="280" y="618" class="text">Codex installed via mise should display its local version without affecting other tools.</text>
+</svg>
